@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "big-o-lab"
+version = "0.0.0"
+description = "Estima empiricamente a complexidade de uma função Python."
+readme = "README.md"
+requires-python = ">=3.12"
+# FastAPI e NumPy entram junto com o primeiro código que os usar.
+dependencies = []
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "--strict-markers"
+markers = ["docker: precisa do Docker em execução"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src", "testes"]
