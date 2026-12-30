@@ -1,6 +1,6 @@
 # Análise das tecnologias
 
-Revisão das escolhas do [plano](../BIGO.md). São recomendações: as decisões finais saem junto com os requisitos.
+Revisão das escolhas do [guia do projeto](../North_Star.md). São recomendações: as decisões finais saem junto com os requisitos.
 
 | Tecnologia | Avaliação | Principal cuidado |
 | --- | --- | --- |
