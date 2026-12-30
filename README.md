@@ -1,19 +1,37 @@
 # Big O Lab
 
-Você cola uma função Python, o sistema a executa com entradas cada vez maiores, mede o tempo e estima a complexidade: "isso está se comportando como O(n²)".
+Estimador **empírico de complexidade** para funções Python. O sistema executa a função com entradas crescentes em um container isolado, mede o tempo e indica a classe que melhor explica os pontos, como O(n log n) ou O(n²).
 
 > **Situação:** estrutura pronta, funcionalidades ainda não implementadas.
 
-## Como vai funcionar
+## Funcionalidades previstas
 
-1. O usuário envia uma função `resolver(entrada)`.
+- Análise de funções no formato `resolver(entrada)`
+- Execução isolada, sem rede e com limites de CPU, memória e tempo
+- Tamanhos de entrada adaptados à velocidade da função
+- Classes de O(1) a O(2ⁿ), com grau de confiança
+- API com processamento em segundo plano
+- Página com gráfico dos pontos e da curva ajustada
+
+A estimativa indica um comportamento, não prova a complexidade.
+
+## Arquitetura
+
+```
+Frontend ── HTTP ── API ── SQLite (análises e fila)
+                              │
+                            worker ── container (medidor + código enviado)
+                              │
+                          estimador
+```
+
+1. O cliente envia uma função `resolver(entrada)`.
 2. A API registra a análise e devolve um id.
-3. Em segundo plano, o executor roda a função em um container isolado.
-4. O medidor repete cada tamanho de entrada e resume os tempos.
-5. O estimador compara os pontos com as curvas conhecidas.
-6. A página mostra o gráfico e o veredito.
+3. O worker roda a função em um container isolado, onde o medidor repete cada tamanho de entrada e resume os tempos.
+4. O estimador compara os pontos com as curvas conhecidas.
+5. O cliente consulta a análise e recebe os pontos e a classe estimada.
 
-A estimativa é empírica: indica um comportamento, não prova a complexidade.
+A API e o worker compartilham o mesmo código e são executados como processos separados.
 
 ## Estrutura
 
@@ -28,12 +46,15 @@ frontend/           # página com formulário e gráfico
 testes/
 ├── unitarios/      # rápidos, sem Docker
 └── integracao/     # API com banco, executor com Docker
-docs/               # decisões e análises
+docs/decisoes/      # registro de decisões
+http/               # requisições de exemplo
 ```
 
 ## Stack
 
-`Python` · `FastAPI` · `NumPy` · `SQLite` · `Docker` · `Plotly` · `pytest` · `Ruff` · `mypy` · `GitHub Actions`
+- **Servidor:** `Python` · `FastAPI` · `NumPy` · `SQLite` · `Docker`
+- **Web:** `HTML` · `JavaScript` · `Plotly`
+- **Qualidade e infraestrutura:** `pytest` · `Ruff` · `mypy` · `GitHub Actions`
 
 ## Desenvolvimento
 
@@ -57,10 +78,10 @@ pytest
 
 ## Documentação
 
-- [Plano do projeto](BIGO.md): API proposta, limites conhecidos e etapas
-- [Análise das tecnologias](docs/tecnologias.md)
+- [Guia do projeto](North_Star.md): escopo, fases, fluxo no Git e política de commits
+- [Análise das tecnologias](docs/tecnologias.md): cuidados e decisões em aberto
 - [Issues](https://github.com/daniel-fbo/big-o-lab/issues)
 
 ## Autores
 
-Feito em dupla por [Daniel Filipe](https://github.com/daniel-fbo) (API, persistência e estimador) e [Matheus Moretti Soares](https://github.com/Boynic3) (executor e medidor).
+[Daniel Filipe](https://github.com/daniel-fbo) e [Matheus Moretti Soares](https://github.com/Boynic3).
